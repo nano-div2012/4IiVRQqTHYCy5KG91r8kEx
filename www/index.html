@@ -1,11 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090817">
+<title>AMZ APK BUILDER — AI GENERATOR</title>
+<style>
+:root{--bg:#090817;--card:#17142d;--line:#38315f;--purple:#9865ff;--blue:#38bfff;--text:#f7f4ff;--muted:#aaa4c4;--green:#54e0a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#30205f 0,transparent 35%),var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:17px;border-bottom:1px solid #30294e;background:#0d0b1deF;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-weight:900;box-shadow:0 0 22px #9865ff66}
+h1{font-size:18px;margin:0;letter-spacing:.7px}.sub{font-size:11px;color:var(--muted);margin-top:4px}
+main{max-width:850px;margin:auto;padding:17px 14px 35px}.pill{display:inline-block;border:1px solid #66549a;color:#d2c2ff;border-radius:30px;padding:6px 10px;font-size:10px;margin:12px 0}
+h2{font-size:23px;margin:5px 0}.desc{font-size:13px;color:var(--muted);line-height:1.5;margin:7px 0 16px}
+.card{background:linear-gradient(145deg,#1b1735,#111023);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 12px 28px #0003}
+label{display:block;font-size:12px;color:#d2cbed;margin:0 0 8px}input,textarea,select{width:100%;padding:12px;background:#0c0a1b;color:white;border:1px solid #403967;border-radius:11px;font:14px Arial;outline:none}textarea{min-height:120px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus{border-color:var(--purple)}button{border:0;border-radius:11px;padding:12px 13px;font-weight:bold;color:white;background:#30294e;cursor:pointer}.primary{background:linear-gradient(100deg,#8956f4,#347fe9)}.green{background:linear-gradient(100deg,#149c70,#258cc8)}.outline{border:1px solid #4a416f;background:#211d3c}
+.row{display:flex;gap:9px;margin-top:11px}.row>*{flex:1;min-width:0}.hint{font-size:11px;line-height:1.5;color:var(--muted);margin-top:9px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.step{background:#100e20;border:1px solid #30294e;border-radius:12px;padding:10px;font-size:11px;color:#c9c2e6}.step b{display:block;color:white;font-size:13px;margin-bottom:5px}
+.status{font-size:12px;color:var(--muted);min-height:20px;margin-top:10px}.status.ok{color:var(--green)}.status.err{color:#ff9ba8}
+#code{min-height:220px;font-family:monospace;font-size:12px;white-space:pre;tab-size:2}
+iframe{width:100%;height:430px;background:white;border:1px solid var(--line);border-radius:12px}
+.small{font-size:14px;margin:0 0 12px}.hidden{display:none!important}.footer{text-align:center;color:#77718f;font-size:10px;padding:18px}
+@media(max-width:420px){.steps{grid-template-columns:1fr}.row{flex-wrap:wrap}.row button{min-width:42%}}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body>
+<header><div class="brand"><div class="logo">AMZ</div><div><h1>AMZ APK BUILDER</h1><div class="sub">AI GENERATOR • V1.1</div></div></div></header>
+<main>
+<div class="pill">✦ AI-ASSISTED APP CREATOR</div>
+<h2>Ubah ide jadi aplikasi.</h2>
+<p class="desc">Tulis ide, buat instruksi khusus untuk AI, lalu minta ChatGPT menghasilkan satu file HTML. Tidak perlu API key. Kamu bisa tempel hasil kode di bawah untuk preview dan mengunduhnya.</p>
+<div class="card">
+ <div class="steps">
+  <div class="step"><b>01 · IDE</b>Tulis aplikasi yang kamu inginkan.</div>
+  <div class="step"><b>02 · AI</b>Kirim prompt ke ChatGPT.</div>
+  <div class="step"><b>03 · FILE</b>Tempel kode, preview, unduh.</div>
+ </div>
+</div>
+<section id="generator">
+ <div class="card">
+  <h3 class="small">✦ 1. CERITAKAN IDE APLIKASIMU</h3>
+  <label for="appname">NAMA APLIKASI</label>
+  <input id="appname" value="Aplikasi Baru" placeholder="Nama aplikasi">
+  <label for="idea" style="margin-top:13px">FITUR DAN DESAIN YANG DIINGINKAN</label>
+  <textarea id="idea" placeholder="Contoh: Buat aplikasi catatan keuangan. Ada dashboard saldo, tambah pemasukan dan pengeluaran, riwayat transaksi, tombol hapus, tema ungu 3D, dan data tersimpan di HP."></textarea>
+  <div class="row"><button class="primary" id="makePrompt">⚡ BUAT PROMPT AI</button><button class="outline" id="example">Isi Contoh</button></div>
+  <div id="promptStatus" class="status">Isi ide aplikasi lalu tekan Buat Prompt AI.</div>
+ </div>
+ <div class="card">
+  <h3 class="small">✦ 2. PROMPT SIAP DIKIRIM</h3>
+  <textarea id="prompt" placeholder="Prompt khusus untuk AI akan muncul di sini." style="min-height:180px"></textarea>
+  <div class="row"><button class="green" id="copyPrompt">Salin Prompt</button><button class="outline" id="openChat">Buka ChatGPT ↗</button></div>
+  <p class="hint">Setelah ChatGPT memberikan kode, salin seluruh kode HTML-nya. Kembali ke AMZ APK BUILDER lalu tempel di bagian bawah.</p>
+ </div>
+ <div class="card">
+  <h3 class="small">✦ 3. TEMPEL KODE HTML DARI AI</h3>
+  <textarea id="code" placeholder="Tempel kode lengkap dari <!DOCTYPE html> sampai </html> di sini..."></textarea>
+  <div class="row"><button class="primary" id="previewBtn">▣ Preview Aplikasi</button><button class="green" id="downloadBtn">⬇ Download HTML</button></div>
+  <div id="codeStatus" class="status">Belum ada kode yang ditempel.</div>
+ </div>
+</section>
+<section class="card hidden" id="previewPanel">
+ <h3 class="small">LIVE PREVIEW</h3>
+ <iframe id="previewFrame" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+ <button class="outline" id="back" style="width:100%;margin-top:12px">← Kembali</button>
+ <p class="hint">Preview berjalan di browser. Fitur yang membutuhkan layanan server atau izin Android khusus mungkin perlu pengembangan tambahan.</p>
+</section>
+<div class="footer">AMZ APK BUILDER • AI-ASSISTED WORKFLOW</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const sample="Buat aplikasi catatan keuangan dengan dashboard saldo, tambah pemasukan dan pengeluaran, kategori transaksi, riwayat, hapus transaksi dengan konfirmasi, data tersimpan di perangkat, desain modern 3D ungu-biru, responsif untuk Android.";
+$("example").onclick=()=>{$("idea").value=sample;$("appname").value="AMZ MONEY"};
+$("makePrompt").onclick=()=>{
+ const idea=$("idea").value.trim(),name=$("appname").value.trim()||"Aplikasi Baru";
+ if(!idea){$("promptStatus").textContent="Tulis ide aplikasi terlebih dahulu.";$("promptStatus").className="status err";return}
+ $("prompt").value=`Bertindaklah sebagai developer aplikasi web mobile profesional. Buat aplikasi bernama "${name}" dengan kebutuhan berikut:\n${idea}\n\nATURAN WAJIB:\n1. Hasilkan SATU FILE HTML LENGKAP, mulai dari <!DOCTYPE html> sampai </html>.\n2. Gabungkan CSS dan JavaScript di dalam file HTML.\n3. Desain mobile-first, responsif, modern, dan nyaman dipakai di Android.\n4. Buat semua tombol dan fitur yang diminta benar-benar berfungsi.\n5. Jika cocok, simpan data menggunakan localStorage agar tidak hilang saat halaman ditutup.\n6. Jangan gunakan API key rahasia atau mengaku fitur server sudah tersedia jika belum dibuat.\n7. Jangan memberi penjelasan atau markdown di luar kode. Keluarkan kode HTML saja.\n8. Pastikan kode bisa dibuka langsung di Chrome Android.\n\nSekarang buat seluruh kode aplikasinya.`;
+ $("promptStatus").textContent="Prompt berhasil dibuat. Salin lalu kirim ke ChatGPT.";$("promptStatus").className="status ok";
+};
+$("copyPrompt").onclick=async()=>{
+ const p=$("prompt").value;if(!p){$("promptStatus").textContent="Buat prompt terlebih dahulu.";$("promptStatus").className="status err";return}
+ try{await navigator.clipboard.writeText(p);$("promptStatus").textContent="Prompt berhasil disalin! Buka ChatGPT dan tempel.";$("promptStatus").className="status ok"}
+ catch(e){$("prompt").select();document.execCommand("copy");$("promptStatus").textContent="Coba salin prompt yang sudah dipilih."}
+};
+$("openChat").onclick=()=>window.open("https://chatgpt.com/","_blank");
+function getCode(){let c=$("code").value.trim();if(c.startsWith("```"))c=c.replace(/^```(?:html)?\s*/i,"").replace(/\s*```$/,"").trim();return c}
+$("previewBtn").onclick=()=>{
+ const c=getCode();if(!c){$("codeStatus").textContent="Tempel kode HTML dari AI terlebih dahulu.";$("codeStatus").className="status err";return}
+ if(!/<html[\s>]/i.test(c)&&!/<!doctype html/i.test(c)){$("codeStatus").textContent="Kode belum terlihat seperti dokumen HTML lengkap. Pastikan salin seluruh kode.";$("codeStatus").className="status err";return}
+ $("previewFrame").srcdoc=c;$("generator").classList.add("hidden");$("previewPanel").classList.remove("hidden");window.scrollTo(0,0);
+};
+$("back").onclick=()=>{$("previewPanel").classList.add("hidden");$("generator").classList.remove("hidden");window.scrollTo(0,0)};
+$("downloadBtn").onclick=()=>{
+ const c=getCode();if(!c){$("codeStatus").textContent="Belum ada kode untuk diunduh.";$("codeStatus").className="status err";return}
+ const blob=new Blob([c],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=(($("appname").value||"aplikasi").trim().replace(/[^a-z0-9_-]/gi,"_"))+".html";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ $("codeStatus").textContent="File HTML berhasil disiapkan untuk diunduh.";$("codeStatus").className="status ok";
+};
+</script>
 </body>
 </html>
